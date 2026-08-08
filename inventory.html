@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BLOCCORZ - Avatar & Inventory</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Verdana, Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        background-color: #d86915;
+        background-image: 
+            url('images/stud.png'), 
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Crect x='0' y='0' width='32' height='32' fill='%23ff9900'/%3E%3Crect x='32' y='0' width='32' height='32' fill='%23ffc200'/%3E%3Crect x='64' y='0' width='32' height='32' fill='%23e65c00'/%3E%3Crect x='96' y='0' width='32' height='32' fill='%23ffa000'/%3E%3Crect x='0' y='32' width='32' height='32' fill='%23d85000'/%3E%3Crect x='32' y='32' width='32' height='32' fill='%23ffaa00'/%3E%3Crect x='64' y='32' width='32' height='32' fill='%23ff8800'/%3E%3Crect x='96' y='32' width='32' height='32' fill='%23e67300'/%3E%3Crect x='0' y='64' width='32' height='32' fill='%23ffb300'/%3E%3Crect x='32' y='64' width='32' height='32' fill='%23e65c00'/%3E%3Crect x='64' y='64' width='32' height='32' fill='%23ffa000'/%3E%3Crect x='96' y='64' width='32' height='32' fill='%23cc4400'/%3E%3Crect x='0' y='96' width='32' height='32' fill='%23ff8800'/%3E%3Crect x='32' y='96' width='32' height='32' fill='%23cc5200'/%3E%3Crect x='64' y='96' width='32' height='32' fill='%23ffcc00'/%3E%3Crect x='96' y='96' width='32' height='32' fill='%23e66b00'/%3E%3C/svg%3E");
+        background-repeat: repeat, repeat;
+        background-size: 32px 32px, 128px 128px;
+        background-attachment: fixed, fixed;
+        color: #222;
+        cursor: url('images/cursor.png'), auto;
+    }
+
+    a, button, input, select {
+        cursor: url('images/cursor.png'), pointer !important;
+    }
+
+    /* ORANGE LINKS */
+    a { color: #d86915; text-decoration: none; font-weight: bold; }
+    a:hover { text-decoration: underline; color: #ff8800; }
+
+    #container {
+        width: 960px;
+        margin: 10px auto;
+        background: #ffffff;
+        border: 2px solid #592300;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* --- TOP HEADER --- */
+    #top-bar {
+        height: 54px;
+        background: linear-gradient(to bottom, #ff9e3b 0%, #d86915 50%, #b04702 100%);
+        border-bottom: 2px solid #592300;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        box-shadow: inset 0 1px 0 #ffe0b3;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 15px; }
+    .site-banner-logo { height: 36px; width: auto; display: block; }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 11px;
+        text-shadow: 1px 1px 1px #4a1c00;
+        padding: 4px 8px;
+        border: 1px solid transparent;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid #732800;
+        border-radius: 2px;
+        text-decoration: none;
+    }
+
+    .nav-sep { color: #ffc27d; font-size: 11px; }
+    .user-info-header { color: white; font-size: 11px; text-shadow: 1px 1px 1px #4a1c00; }
+    .user-info-header a { color: #fff; text-decoration: underline; }
+
+    .robux-text { color: #55ff55; font-weight: bold; }
+    .tix-text { color: #ffeb3b; font-weight: bold; }
+
+    #main-content { padding: 12px; flex: 1; }
+
+    .StandardBoxHeader {
+        background: linear-gradient(to bottom, #f38f38 0%, #c95100 100%);
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 12px;
+        padding: 5px 8px;
+        border: 1px solid #592300;
+        text-shadow: 1px 1px 1px #3d1700;
+    }
+
+    .StandardBox {
+        border: 1px solid #a6a6a6;
+        border-top: none;
+        background-color: #fcfcfc;
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    /* AVATAR PAGE LAYOUT */
+    .avatar-layout {
+        display: flex;
+        gap: 16px;
+    }
+
+    /* LEFT: 3D AVATAR VIEWPORT */
+    .avatar-preview-section {
+        width: 260px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .avatar-3d-box {
+        width: 250px;
+        height: 320px;
+        border: 1px solid #a6a6a6;
+        background: radial-gradient(circle, #ffffff 0%, #e0e0e0 100%);
+        position: relative;
+        box-shadow: inset 0 0 6px rgba(0,0,0,0.15);
+    }
+
+    #avatar-canvas-container {
+        width: 100%;
+        height: 100%;
+    }
+
+    .avatar-controls-note {
+        font-size: 10px;
+        color: #666;
+        margin-top: 6px;
+        text-align: center;
+    }
+
+    /* RIGHT: INVENTORY AREA */
+    .inventory-section {
+        flex: 1;
+    }
+
+    .inventory-bar {
+        background: #f0f0f0;
+        padding: 6px 10px;
+        border: 1px solid #ddd;
+        margin-bottom: 12px;
+    }
+
+    .inventory-bar a.active {
+        color: #000;
+        text-decoration: none;
+    }
+
+    .inventory-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .inventory-card {
+        border: 1px solid #c2c2c2;
+        padding: 8px;
+        text-align: center;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 150px;
+    }
+
+    .img-container {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        margin: 0 auto;
+    }
+
+    .img-container img.inv-img {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        border: 1px solid #ddd;
+        background: #fafafa;
+    }
+
+    .limited-overlay-img {
+        position: absolute;
+        bottom: 1px;
+        left: 1px;
+        max-width: 75px;
+        height: auto;
+        pointer-events: none;
+    }
+
+    .item-title {
+        font-weight: bold;
+        font-size: 11px;
+        margin: 4px 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .equipped-status {
+        color: #00aa00;
+        font-weight: bold;
+        font-size: 11px;
+    }
+
+    .MediumButton {
+        background: linear-gradient(to bottom, #ffffff 0%, #e6e6e6 50%, #dcdcdc 51%, #bcbcbc 100%);
+        border: 1px solid #707070;
+        border-radius: 2px;
+        color: #000;
+        font-weight: bold;
+        font-size: 11px;
+        padding: 3px 10px;
+        box-shadow: inset 0 1px 0 #fff;
+    }
+
+    .MediumButton:hover {
+        background: linear-gradient(to bottom, #f0f8ff 0%, #d8e8f8 50%, #c0d8f0 51%, #a0c0e0 100%);
+        border-color: #3c7fb1;
+    }
+
+    #footer {
+        background-color: #eeeeee;
+        border-top: 1px solid #cccccc;
+        padding: 12px;
+        text-align: center;
+        font-size: 10px;
+        color: #444;
+    }
+
+    .footer-links { margin-bottom: 8px; display: flex; justify-content: center; gap: 10px; }
+    .footer-dev-note {
+        background: #fff8f0;
+        border: 1px solid #f0a868;
+        padding: 8px;
+        margin: 8px auto;
+        max-width: 700px;
+        color: #552200;
+        font-size: 11px;
+    }
+</style>
+
+<!-- THREE.JS + OBJ/MTL LOADERS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/MTLLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+<div id="container">
+    <div id="top-bar">
+        <div class="header-left">
+            <a href="index.html"><img src="images/banner.png" alt="BLOCCORZ" class="site-banner-logo"></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Games</a>
+                <span class="nav-sep">|</span>
+                <a href="catalog.html">Catalog</a>
+                <span class="nav-sep">|</span>
+                <a href="profile.html">People</a>
+                <span class="nav-sep">|</span>
+                <a href="inventory.html" class="active">Avatar</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Forum</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Help</a>
+            </div>
+        </div>
+
+        <div class="user-info-header">
+            Logged in as <b>Blocczer</b> &nbsp;|&nbsp; 
+            R$ <span class="robux-text">13,370</span> &nbsp;|&nbsp; 
+            Tx <span class="tix-text">42,000</span> &nbsp;|&nbsp; 
+            <a href="#">Logout</a>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="StandardBoxHeader">Blocczer's Avatar Editor</div>
+        <div class="StandardBox">
+            
+            <div class="avatar-layout">
+                <!-- 3D AVATAR PREVIEW -->
+                <div class="avatar-preview-section">
+                    <div class="avatar-3d-box">
+                        <div id="avatar-canvas-container"></div>
+                    </div>
+                    <div class="avatar-controls-note">
+                        <b>3D View:</b> Click and drag to rotate Blocczer!
+                    </div>
+                </div>
+
+                <!-- INVENTORY ITEMS -->
+                <div class="inventory-section">
+                    <div class="inventory-bar">
+                        <b>Category:</b> 
+                        <a href="#" class="active"><b>All Items</b></a> | 
+                        <a href="#">Hats</a> | 
+                        <a href="#">Shirts</a> | 
+                        <a href="#">Faces</a> | 
+                        <a href="#">Gears</a>
+                    </div>
+
+                    <div class="inventory-grid">
+                        
+                        <!-- BLOCCZER SCARF -->
+                        <div class="inventory-card">
+                            <div class="img-container">
+                                <a href="item.html?id=scarf"><img src="images/scarfofbuilding.png" alt="Blocczer Scarf" class="inv-img"></a>
+                            </div>
+                            <div class="item-title"><a href="item.html?id=scarf">Blocczer Scarf</a></div>
+                            <div class="action-container">
+                                <span class="equipped-status">[Equipped]</span>
+                            </div>
+                        </div>
+
+                        <!-- CLASSIC TROWEL -->
+                        <div class="inventory-card">
+                            <div class="img-container">
+                                <a href="item.html?id=trowel"><img src="images/trowel.png" alt="Classic Trowel" class="inv-img"></a>
+                            </div>
+                            <div class="item-title"><a href="item.html?id=trowel">Classic Trowel</a></div>
+                            <div class="action-container">
+                                <button class="MediumButton">Hold</button>
+                            </div>
+                        </div>
+
+                        <!-- PHROSTLAOURM -->
+                        <div class="inventory-card">
+                            <div class="img-container">
+                                <a href="item.html?id=phrost"><img src="images/PhrostLaourm.png" alt="PhrostLaourm" class="inv-img"></a>
+                                <img src="images/limited.png" alt="Limited" class="limited-overlay-img">
+                            </div>
+                            <div class="item-title"><a href="item.html?id=phrost">PhrostLaourm</a></div>
+                            <div class="action-container">
+                                <button class="MediumButton">Equip</button>
+                            </div>
+                        </div>
+
+                        <!-- DARK HOOD -->
+                        <div class="inventory-card">
+                            <div class="img-container">
+                                <a href="item.html?id=hood"><img src="images/hood.png" alt="Dark Hood Of Death And Deciet" class="inv-img"></a>
+                            </div>
+                            <div class="item-title"><a href="item.html?id=hood">Dark Hood Of Death...</a></div>
+                            <div class="action-container">
+                                <button class="MediumButton">Equip</button>
+                            </div>
+                        </div>
+
+                        <!-- CLASSIC SMILE -->
+                        <div class="inventory-card">
+                            <div class="img-container">
+                                <a href="item.html?id=smile"><img src="images/Smile.png" alt=":->" class="inv-img"></a>
+                            </div>
+                            <div class="item-title"><a href="item.html?id=smile">:-></a></div>
+                            <div class="action-container">
+                                <span class="equipped-status">[Equipped]</span>
+                            </div>
+                        </div>
+
+                        <!-- SAMURI -->
+                        <div class="inventory-card">
+                            <div class="img-container">
+                                <a href="item.html?id=samuri"><img src="images/Samuri.png" alt="Samuri" class="inv-img"></a>
+                            </div>
+                            <div class="item-title"><a href="item.html?id=samuri">Samuri</a></div>
+                            <div class="action-container">
+                                <button class="MediumButton">Equip</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="footer">
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a> |
+            <a href="#">Terms of Service</a> |
+            <a href="#">Parental Guide</a> |
+            <a href="#">Help &amp; Contact</a> |
+            <a href="#">System Status</a>
+        </div>
+        <div class="footer-dev-note">
+            <b>Developer Notice:</b> This site/game is independently developed and maintained by a <b>singular solo developer</b>. Please <b>do not monetize</b> off this site or its assets!
+        </div>
+        <div>BLOCCORZ © 2011. All rights reserved.</div>
+    </div>
+</div>
+
+<script>
+    const container = document.getElementById('avatar-canvas-container');
+    
+    // 1. Scene, Camera, Renderer Setup
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf2f2f2);
+
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+    camera.position.set(0, 3, 10);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    container.appendChild(renderer.domElement);
+
+    // 2. Lighting Setup
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+    scene.add(ambientLight);
+
+    const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.6);
+    dirLight1.position.set(5, 10, 7.5);
+    scene.add(dirLight1);
+
+    const dirLight2 = new THREE.DirectionalLight(0xffffff, 0.3);
+    dirLight2.position.set(-5, -5, -5);
+    scene.add(dirLight2);
+
+    // 3. Camera Orbit Controls
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = true;
+    controls.enablePan = false;
+
+    // 4. Load MTL and OBJ from 'obj/blocczer/'
+    const mtlLoader = new THREE.MTLLoader();
+    mtlLoader.setPath('obj/blocczer/');
+    
+    mtlLoader.load('Blocczer.mtl', function (materials) {
+        materials.preload();
+        
+        const objLoader = new THREE.OBJLoader();
+        objLoader.setMaterials(materials);
+        objLoader.setPath('obj/blocczer/');
+        
+        objLoader.load('Blocczer.obj', function (object) {
+            
+            // AUTOMATIC CENTERING AND SCALING TO FIT CAMERA
+            const box = new THREE.Box3().setFromObject(object);
+            const center = box.getCenter(new THREE.Vector3());
+            const size = box.getSize(new THREE.Vector3());
+
+            // Center geometry origin
+            object.position.x += (object.position.x - center.x);
+            object.position.y += (object.position.y - center.y);
+            object.position.z += (object.position.z - center.z);
+
+            // Scale to fit neatly inside frame
+            const maxDim = Math.max(size.x, size.y, size.z);
+            if (maxDim > 0) {
+                const scale = 5 / maxDim;
+                object.scale.set(scale, scale, scale);
+            }
+
+            scene.add(object);
+            controls.target.set(0, 0, 0);
+            controls.update();
+            
+            console.log("Blocczer 3D Model Loaded Successfully!");
+        }, 
+        function (xhr) {
+            console.log((xhr.loaded / xhr.total * 100) + '% loaded');
+        },
+        function (error) {
+            console.error('Error loading Blocczer.obj:', error);
+        });
+    }, 
+    function (error) {
+        console.warn('MTL failed or missing, attempting OBJ fallback without materials...', error);
+        
+        // Fallback: Load OBJ without MTL if MTL has issues
+        const objLoader = new THREE.OBJLoader();
+        objLoader.setPath('obj/blocczer/');
+        objLoader.load('Blocczer.obj', function (object) {
+            const box = new THREE.Box3().setFromObject(object);
+            const center = box.getCenter(new THREE.Vector3());
+            const size = box.getSize(new THREE.Vector3());
+
+            object.position.x += (object.position.x - center.x);
+            object.position.y += (object.position.y - center.y);
+            object.position.z += (object.position.z - center.z);
+
+            const maxDim = Math.max(size.x, size.y, size.z);
+            if (maxDim > 0) {
+                const scale = 5 / maxDim;
+                object.scale.set(scale, scale, scale);
+            }
+
+            scene.add(object);
+            controls.target.set(0, 0, 0);
+            controls.update();
+        });
+    });
+
+    // 5. Render Loop
+    function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+    }
+    animate();
+
+    // 6. Handle Window Resize
+    window.addEventListener('resize', () => {
+        if (!container) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+</script>
+
+</body>
+</html>

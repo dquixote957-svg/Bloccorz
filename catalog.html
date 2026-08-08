@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BLOCCORZ - Catalog</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Verdana, Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        background-color: #d86915;
+        background-image: 
+            url('images/stud.png'), 
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Crect x='0' y='0' width='32' height='32' fill='%23ff9900'/%3E%3Crect x='32' y='0' width='32' height='32' fill='%23ffc200'/%3E%3Crect x='64' y='0' width='32' height='32' fill='%23e65c00'/%3E%3Crect x='96' y='0' width='32' height='32' fill='%23ffa000'/%3E%3Crect x='0' y='32' width='32' height='32' fill='%23d85000'/%3E%3Crect x='32' y='32' width='32' height='32' fill='%23ffaa00'/%3E%3Crect x='64' y='32' width='32' height='32' fill='%23ff8800'/%3E%3Crect x='96' y='32' width='32' height='32' fill='%23e67300'/%3E%3Crect x='0' y='64' width='32' height='32' fill='%23ffb300'/%3E%3Crect x='32' y='64' width='32' height='32' fill='%23e65c00'/%3E%3Crect x='64' y='64' width='32' height='32' fill='%23ffa000'/%3E%3Crect x='96' y='64' width='32' height='32' fill='%23cc4400'/%3E%3Crect x='0' y='96' width='32' height='32' fill='%23ff8800'/%3E%3Crect x='32' y='96' width='32' height='32' fill='%23cc5200'/%3E%3Crect x='64' y='96' width='32' height='32' fill='%23ffcc00'/%3E%3Crect x='96' y='96' width='32' height='32' fill='%23e66b00'/%3E%3C/svg%3E");
+        background-repeat: repeat, repeat;
+        background-size: 32px 32px, 128px 128px;
+        background-attachment: fixed, fixed;
+        color: #222;
+        cursor: url('images/cursor.png'), auto;
+    }
+
+    a, button, input, select {
+        cursor: url('images/cursor.png'), pointer !important;
+    }
+
+    /* ORANGE LINKS */
+    a { color: #d86915; text-decoration: none; font-weight: bold; }
+    a:hover { text-decoration: underline; color: #ff8800; }
+
+    #container {
+        width: 960px;
+        margin: 10px auto;
+        background: #ffffff;
+        border: 2px solid #592300;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* --- TOP HEADER --- */
+    #top-bar {
+        height: 54px;
+        background: linear-gradient(to bottom, #ff9e3b 0%, #d86915 50%, #b04702 100%);
+        border-bottom: 2px solid #592300;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        box-shadow: inset 0 1px 0 #ffe0b3;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 15px; }
+    .site-banner-logo { height: 36px; width: auto; display: block; }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 11px;
+        text-shadow: 1px 1px 1px #4a1c00;
+        padding: 4px 8px;
+        border: 1px solid transparent;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid #732800;
+        border-radius: 2px;
+        text-decoration: none;
+    }
+
+    .nav-sep { color: #ffc27d; font-size: 11px; }
+    .user-info-header { color: white; font-size: 11px; text-shadow: 1px 1px 1px #4a1c00; }
+    .user-info-header a { color: #fff; text-decoration: underline; }
+
+    .robux-text { color: #55ff55; font-weight: bold; }
+    .tix-text { color: #ffeb3b; font-weight: bold; }
+
+    #main-content { padding: 12px; flex: 1; }
+
+    .StandardBoxHeader {
+        background: linear-gradient(to bottom, #f38f38 0%, #c95100 100%);
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 12px;
+        padding: 5px 8px;
+        border: 1px solid #592300;
+        text-shadow: 1px 1px 1px #3d1700;
+    }
+
+    .StandardBox {
+        border: 1px solid #a6a6a6;
+        border-top: none;
+        background-color: #fcfcfc;
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    .catalog-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        background: #f0f0f0;
+        padding: 6px 10px;
+        border: 1px solid #ddd;
+    }
+
+    .preview-toggle-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .toggle-btn {
+        background: #e0e0e0;
+        border: 1px solid #888;
+        padding: 3px 8px;
+        font-size: 10px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .toggle-btn.active {
+        background: linear-gradient(to bottom, #ffaa44 0%, #d86915 100%);
+        color: #fff;
+        border-color: #592300;
+        text-shadow: 1px 1px 1px #000;
+    }
+
+    .item-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    .item-card {
+        border: 1px solid #c2c2c2;
+        padding: 8px;
+        text-align: center;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .img-container {
+        position: relative;
+        width: 110px;
+        height: 110px;
+        margin: 0 auto;
+    }
+
+    .img-container img.catalog-img {
+        width: 110px;
+        height: 110px;
+        object-fit: cover;
+        border: 1px solid #ddd;
+        background: #fafafa;
+    }
+
+    .limited-overlay-img {
+        position: absolute;
+        bottom: -3px;
+        left: 1px;
+        max-width: 95px;
+        height: auto;
+        pointer-events: none;
+    }
+
+    .item-title {
+        font-weight: bold;
+        font-size: 11px;
+        margin: 6px 0 2px 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .item-price { font-size: 11px; font-weight: bold; margin-bottom: 4px; }
+
+    .MediumButton {
+        background: linear-gradient(to bottom, #ffffff 0%, #e6e6e6 50%, #dcdcdc 51%, #bcbcbc 100%);
+        border: 1px solid #707070;
+        border-radius: 2px;
+        color: #000;
+        font-weight: bold;
+        font-size: 11px;
+        padding: 3px 10px;
+        box-shadow: inset 0 1px 0 #fff;
+    }
+
+    .MediumButton:hover {
+        background: linear-gradient(to bottom, #f0f8ff 0%, #d8e8f8 50%, #c0d8f0 51%, #a0c0e0 100%);
+        border-color: #3c7fb1;
+    }
+
+    #footer {
+        background-color: #eeeeee;
+        border-top: 1px solid #cccccc;
+        padding: 12px;
+        text-align: center;
+        font-size: 10px;
+        color: #444;
+    }
+
+    .footer-links { margin-bottom: 8px; display: flex; justify-content: center; gap: 10px; }
+    .footer-dev-note {
+        background: #fff8f0;
+        border: 1px solid #f0a868;
+        padding: 8px;
+        margin: 8px auto;
+        max-width: 700px;
+        color: #552200;
+        font-size: 11px;
+    }
+</style>
+<script>
+    function setPreviewMode(mode) {
+        const btnItem = document.getElementById('btn-mode-item');
+        const btnBlocczer = document.getElementById('btn-mode-blocczer');
+        
+        if (mode === 'blocczer') {
+            btnBlocczer.classList.add('active');
+            btnItem.classList.remove('active');
+            
+            document.querySelectorAll('.item-card').forEach(card => {
+                const previewImg = card.getAttribute('data-preview');
+                if (previewImg) {
+                    card.querySelector('.catalog-img').src = previewImg;
+                }
+            });
+        } else {
+            btnItem.classList.add('active');
+            btnBlocczer.classList.remove('active');
+            
+            document.querySelectorAll('.item-card').forEach(card => {
+                const itemImg = card.getAttribute('data-item-img');
+                if (itemImg) {
+                    card.querySelector('.catalog-img').src = itemImg;
+                }
+            });
+        }
+    }
+</script>
+</head>
+<body>
+
+<div id="container">
+    <div id="top-bar">
+        <div class="header-left">
+            <a href="index.html"><img src="images/banner.png" alt="BLOCCORZ" class="site-banner-logo"></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Games</a>
+                <span class="nav-sep">|</span>
+                <a href="catalog.html" class="active">Catalog</a>
+                <span class="nav-sep">|</span>
+                <a href="profile.html">People</a>
+                <span class="nav-sep">|</span>
+                <a href="inventory.html">Inventory</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Forum</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Help</a>
+            </div>
+        </div>
+
+        <div class="user-info-header">
+            Logged in as <b>Blocczer</b> &nbsp;|&nbsp; 
+            R$ <span class="robux-text">13,370</span> &nbsp;|&nbsp; 
+            Tx <span class="tix-text">42,000</span> &nbsp;|&nbsp; 
+            <a href="#">Logout</a>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="StandardBoxHeader">BLOCCORZ Shop Catalog</div>
+        <div class="StandardBox">
+            
+            <!-- CONTROLS & TOGGLE BAR -->
+            <div class="catalog-bar">
+                <div>
+                    <b>Category:</b> 
+                    <a href="#">Hats</a> | <a href="#">Shirts</a> | <a href="#">Faces</a> | <a href="#">Gears</a>
+                </div>
+
+                <!-- PREVIEW MODE TOGGLE -->
+                <div class="preview-toggle-group">
+                    <b>Mode:</b>
+                    <button id="btn-mode-item" class="toggle-btn active" onclick="setPreviewMode('item')">Item</button>
+                    <button id="btn-mode-blocczer" class="toggle-btn" onclick="setPreviewMode('blocczer')">Blocczer Tester</button>
+                </div>
+
+                <div>
+                    <input type="text" placeholder="Search Catalog..." style="padding:2px 4px; border:1px solid #7f9db9;">
+                    <button class="MediumButton">Search</button>
+                </div>
+            </div>
+
+            <!-- CATALOG ITEM GRID -->
+            <div id="catalog-grid" class="item-grid">
+                
+                <!-- ITEM: PhrostLaourm (LIMITED) -->
+                <div class="item-card" data-item-img="images/PhrostLaourm.png" data-preview="images/previewphrost.png">
+                    <div class="img-container">
+                        <a href="item.html?id=phrost"><img src="images/PhrostLaourm.png" alt="PhrostLaourm" class="catalog-img"></a>
+                        <img src="images/limited.png" alt="Limited" class="limited-overlay-img">
+                    </div>
+                    <div class="item-title"><a href="item.html?id=phrost">PhrostLaourm</a></div>
+                    <div class="item-price"><span class="robux-text">R$ 10,000</span></div>
+                    <button class="MediumButton" onclick="location.href='item.html?id=phrost'">Buy</button>
+                </div>
+
+                <!-- ITEM: Dark Hood Of Death And Deciet -->
+                <div class="item-card" data-item-img="images/hood.png" data-preview="images/previewhood.png">
+                    <div class="img-container">
+                        <a href="item.html?id=hood"><img src="images/hood.png" alt="Dark Hood Of Death And Deciet" class="catalog-img"></a>
+                    </div>
+                    <div class="item-title"><a href="item.html?id=hood">Dark Hood Of Death And Deciet</a></div>
+                    <div class="item-price"><span class="robux-text">R$ 50</span></div>
+                    <button class="MediumButton" onclick="location.href='item.html?id=hood'">Buy</button>
+                </div>
+
+                <!-- ITEM: Blocczer Scarf -->
+                <div class="item-card" data-item-img="images/scarfofbuilding.png" data-preview="images/profile.png">
+                    <div class="img-container">
+                        <a href="item.html?id=scarf"><img src="images/scarfofbuilding.png" alt="Blocczer Scarf" class="catalog-img"></a>
+                    </div>
+                    <div class="item-title"><a href="item.html?id=scarf">Blocczer Scarf</a></div>
+                    <div class="item-price"><span class="tix-text">Tx 100</span></div>
+                    <button class="MediumButton" onclick="location.href='item.html?id=scarf'">Buy</button>
+                </div>
+
+                <!-- ITEM: Stripes 4 The Humans -->
+                <div class="item-card" data-item-img="images/kid.png" data-preview="images/previewkid.png">
+                    <div class="img-container">
+                        <a href="item.html?id=stripes"><img src="images/kid.png" alt="Stripes 4 The Humans" class="catalog-img"></a>
+                    </div>
+                    <div class="item-title"><a href="item.html?id=stripes">Stripes 4 The Humans</a></div>
+                    <div class="item-price"><span class="tix-text">Tx 25</span></div>
+                    <button class="MediumButton" onclick="location.href='item.html?id=stripes'">Buy</button>
+                </div>
+
+                <!-- ITEM: Classic Smile -->
+                <div class="item-card" data-item-img="images/Smile.png" data-preview="images/previewsmile.png">
+                    <div class="img-container">
+                        <a href="item.html?id=smile"><img src="images/Smile.png" alt=":->" class="catalog-img"></a>
+                    </div>
+                    <div class="item-title"><a href="item.html?id=smile">:-></a></div>
+                    <div class="item-price"><span class="robux-text">Free</span></div>
+                    <button class="MediumButton" onclick="location.href='item.html?id=smile'">Buy</button>
+                </div>
+
+                <!-- ITEM: Samuri -->
+                <div class="item-card" data-item-img="images/Samuri.png" data-preview="images/previewsamuri.png">
+                    <div class="img-container">
+                        <a href="item.html?id=samuri"><img src="images/Samuri.png" alt="Samuri" class="catalog-img"></a>
+                    </div>
+                    <div class="item-title"><a href="item.html?id=samuri">Samuri</a></div>
+                    <div class="item-price"><span class="tix-text">Tx 10</span></div>
+                    <button class="MediumButton" onclick="location.href='item.html?id=samuri'">Buy</button>
+                </div>
+
+                <!-- ITEM: Classic Trowel -->
+                <div class="item-card" data-item-img="images/trowel.png" data-preview="images/trowel.png">
+                    <div class="img-container">
+                        <a href="item.html?id=trowel"><img src="images/trowel.png" alt="Classic Trowel" class="catalog-img"></a>
+                    </div>
+                    <div class="item-title"><a href="item.html?id=trowel">Classic Trowel</a></div>
+                    <div class="item-price"><span class="robux-text">R$ 50</span></div>
+                    <button class="MediumButton" onclick="location.href='item.html?id=trowel'">Buy</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="footer">
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a> |
+            <a href="#">Terms of Service</a> |
+            <a href="#">Parental Guide</a> |
+            <a href="#">Help &amp; Contact</a> |
+            <a href="#">System Status</a>
+        </div>
+        <div class="footer-dev-note">
+            <b>Developer Notice:</b> This site/game is independently developed and maintained by a <b>singular solo developer</b>. Please <b>do not monetize</b> off this site or its assets!
+        </div>
+        <div>BLOCCORZ © 2011. All rights reserved.</div>
+    </div>
+</div>
+
+</body>
+</html>

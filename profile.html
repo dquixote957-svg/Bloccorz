@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BLOCCORZ - Profile</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Verdana, Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        background-color: #d86915;
+        background-image: 
+            url('images/stud.png'), 
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Crect x='0' y='0' width='32' height='32' fill='%23ff9900'/%3E%3Crect x='32' y='0' width='32' height='32' fill='%23ffc200'/%3E%3Crect x='64' y='0' width='32' height='32' fill='%23e65c00'/%3E%3Crect x='96' y='0' width='32' height='32' fill='%23ffa000'/%3E%3Crect x='0' y='32' width='32' height='32' fill='%23d85000'/%3E%3Crect x='32' y='32' width='32' height='32' fill='%23ffaa00'/%3E%3Crect x='64' y='32' width='32' height='32' fill='%23ff8800'/%3E%3Crect x='96' y='32' width='32' height='32' fill='%23e67300'/%3E%3Crect x='0' y='64' width='32' height='32' fill='%23ffb300'/%3E%3Crect x='32' y='64' width='32' height='32' fill='%23e65c00'/%3E%3Crect x='64' y='64' width='32' height='32' fill='%23ffa000'/%3E%3Crect x='96' y='64' width='32' height='32' fill='%23cc4400'/%3E%3Crect x='0' y='96' width='32' height='32' fill='%23ff8800'/%3E%3Crect x='32' y='96' width='32' height='32' fill='%23cc5200'/%3E%3Crect x='64' y='96' width='32' height='32' fill='%23ffcc00'/%3E%3Crect x='96' y='96' width='32' height='32' fill='%23e66b00'/%3E%3C/svg%3E");
+        background-repeat: repeat, repeat;
+        background-size: 32px 32px, 128px 128px;
+        background-attachment: fixed, fixed;
+        color: #222;
+        cursor: url('images/cursor.png'), auto;
+    }
+
+    a, button, input, select {
+        cursor: url('images/cursor.png'), pointer !important;
+    }
+
+    a { color: #0055b3; text-decoration: none; font-weight: bold; }
+    a:hover { text-decoration: underline; color: #0088ff; }
+
+    #container {
+        width: 960px;
+        margin: 10px auto;
+        background: #ffffff;
+        border: 2px solid #592300;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #top-bar {
+        height: 54px;
+        background: linear-gradient(to bottom, #ff9e3b 0%, #d86915 50%, #b04702 100%);
+        border-bottom: 2px solid #592300;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        box-shadow: inset 0 1px 0 #ffe0b3;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 15px; }
+    .site-banner-logo { height: 36px; width: auto; display: block; }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 11px;
+        text-shadow: 1px 1px 1px #4a1c00;
+        padding: 4px 8px;
+        border: 1px solid transparent;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid #732800;
+        border-radius: 2px;
+        text-decoration: none;
+    }
+
+    .nav-sep { color: #ffc27d; font-size: 11px; }
+    .user-info-header { color: white; font-size: 11px; text-shadow: 1px 1px 1px #4a1c00; }
+    .user-info-header a { color: #fff; text-decoration: underline; }
+
+    .robux-text { color: #55ff55; font-weight: bold; }
+    .tix-text { color: #ffeb3b; font-weight: bold; }
+
+    #main-content { padding: 12px; flex: 1; }
+
+    .two-column { display: flex; gap: 12px; }
+    .ColumnLeft { width: 220px; flex-shrink: 0; }
+    .ColumnRight { flex-grow: 1; }
+
+    .StandardBoxHeader {
+        background: linear-gradient(to bottom, #f38f38 0%, #c95100 100%);
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 12px;
+        padding: 5px 8px;
+        border: 1px solid #592300;
+        text-shadow: 1px 1px 1px #3d1700;
+    }
+
+    .StandardBox {
+        border: 1px solid #a6a6a6;
+        border-top: none;
+        background-color: #fcfcfc;
+        padding: 10px;
+        margin-bottom: 12px;
+    }
+
+    .profile-avatar {
+        width: 140px;
+        height: 140px;
+        border: 1px solid #999;
+        background: #fff;
+        margin: 0 auto 8px auto;
+        display: block;
+        object-fit: cover;
+    }
+
+    /* BADGES SECTION */
+    .badge-grid {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .badge-item {
+        width: 58px;
+        text-align: center;
+        font-size: 10px;
+        font-weight: bold;
+    }
+
+    .badge-icon-img {
+        width: 50px;
+        height: 50px;
+        border: none !important; /* Removes all icon borders */
+        margin: 0 auto 4px auto;
+        display: block;
+        object-fit: contain;
+    }
+
+    .game-icon {
+        width: 120px;
+        height: 120px;
+        border: 1px solid #aaa;
+        background: #eee;
+        margin: 0 auto 4px auto;
+        display: block;
+        object-fit: cover;
+    }
+
+    .MediumButton {
+        background: linear-gradient(to bottom, #ffffff 0%, #e6e6e6 50%, #dcdcdc 51%, #bcbcbc 100%);
+        border: 1px solid #707070;
+        border-radius: 2px;
+        color: #000;
+        font-weight: bold;
+        font-size: 11px;
+        padding: 3px 10px;
+        box-shadow: inset 0 1px 0 #fff;
+    }
+
+    .MediumButton:hover {
+        background: linear-gradient(to bottom, #f0f8ff 0%, #d8e8f8 50%, #c0d8f0 51%, #a0c0e0 100%);
+        border-color: #3c7fb1;
+    }
+
+    #footer {
+        background-color: #eeeeee;
+        border-top: 1px solid #cccccc;
+        padding: 12px;
+        text-align: center;
+        font-size: 10px;
+        color: #444;
+    }
+
+    .footer-links { margin-bottom: 8px; display: flex; justify-content: center; gap: 10px; }
+    .footer-dev-note {
+        background: #fff8f0;
+        border: 1px solid #f0a868;
+        padding: 8px;
+        margin: 8px auto;
+        max-width: 700px;
+        color: #552200;
+        font-size: 11px;
+    }
+</style>
+</head>
+<body>
+
+<div id="container">
+    <div id="top-bar">
+        <div class="header-left">
+            <a href="index.html"><img src="images/banner.png" alt="BLOCCORZ" class="site-banner-logo"></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Games</a>
+                <span class="nav-sep">|</span>
+                <a href="catalog.html">Catalog</a>
+                <span class="nav-sep">|</span>
+                <a href="profile.html" class="active">People</a>
+                <span class="nav-sep">|</span>
+                <a href="inventory.html">Inventory</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Forum</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Help</a>
+            </div>
+        </div>
+
+        <div class="user-info-header">
+            Logged in as <b>Blocczer</b> &nbsp;|&nbsp; 
+            R$ <span class="robux-text">13,370</span> &nbsp;|&nbsp; 
+            Tx <span class="tix-text">42,000</span> &nbsp;|&nbsp; 
+            <a href="#">Logout</a>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="two-column">
+            <div class="ColumnLeft">
+                <div class="StandardBoxHeader">Blocczer</div>
+                <div class="StandardBox" style="text-align:center;">
+                    <img src="images/profile.png" alt="Blocczer Profile" class="profile-avatar">
+                    <div style="font-weight:bold; font-size:12px; margin-bottom:4px;">":/>"</div>
+                    <div style="font-size:10px; color:#008800; font-weight:bold;">Status: Online</div>
+                    
+                    <div style="margin-top:10px;">
+                        <button class="MediumButton" style="width:100%; margin-bottom:4px;">Send Message</button>
+                        <button class="MediumButton" style="width:100%;">Add Friend</button>
+                    </div>
+                </div>
+
+                <div class="StandardBoxHeader">Player Badges</div>
+                <div class="StandardBox">
+                    <div class="badge-grid">
+                        <div class="badge-item">
+                            <img src="images/admin.png" alt="Admin Badge" class="badge-icon-img">
+                            Admin
+                        </div>
+                        <div class="badge-item">
+                            <img src="images/builder.png" alt="Master Builder Badge" class="badge-icon-img">
+                            Master Builder
+                        </div>
+                        <div class="badge-item">
+                            <img src="images/love.png" alt="Sending Love Badge" class="badge-icon-img">
+                            Sending Love
+                        </div>
+                        <div class="badge-item">
+                            <img src="images/trader.png" alt="Trader Badge" class="badge-icon-img">
+                            Trader
+                        </div>
+                        <div class="badge-item">
+                            <img src="images/overheard.png" alt="Overheard Badge" class="badge-icon-img">
+                            Overheard
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ColumnRight">
+                <div class="StandardBoxHeader">About Blocczer</div>
+                <div class="StandardBox">
+                    <p style="margin:0; font-size:11px; line-height:1.5;">
+                        Hello! I am <b>Blocczer</b>, the lead builder and mascot of BLOCCORZ! 
+                        <br><br>
+                        Need a builder? Call Blocczer! Gotta build it all ya-know-itall!
+                    </p>
+                </div>
+
+                <div class="StandardBoxHeader">Showcase Places</div>
+                <div class="StandardBox" style="display:flex; gap:15px;">
+                    <div style="width:120px; text-align:center;">
+                        <img src="images/game.png" alt="Blocczer Test World" class="game-icon">
+                        <div style="font-weight:bold;"><a href="#">Blocczer's Test World</a></div>
+                        <div style="font-size:10px; color:#666;">Visits: 0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer">
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a> |
+            <a href="#">Terms of Service</a> |
+            <a href="#">Parental Guide</a> |
+            <a href="#">Help &amp; Contact</a> |
+            <a href="#">System Status</a>
+        </div>
+        <div class="footer-dev-note">
+            <b>Developer Notice:</b> This site/game is independently developed and maintained by a <b>singular solo developer</b>. Please <b>do not monetize</b> off this site or its assets!
+        </div>
+        <div>BLOCCORZ © 2011. All rights reserved.</div>
+    </div>
+</div>
+
+</body>
+</html>

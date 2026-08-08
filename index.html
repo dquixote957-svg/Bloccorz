@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BLOCCORZ - Home</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Verdana, Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        background-color: #d86915;
+        background-image: 
+            url('images/stud.png'), 
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Crect x='0' y='0' width='32' height='32' fill='%23ff9900'/%3E%3Crect x='32' y='0' width='32' height='32' fill='%23ffc200'/%3E%3Crect x='64' y='0' width='32' height='32' fill='%23e65c00'/%3E%3Crect x='96' y='0' width='32' height='32' fill='%23ffa000'/%3E%3Crect x='0' y='32' width='32' height='32' fill='%23d85000'/%3E%3Crect x='32' y='32' width='32' height='32' fill='%23ffaa00'/%3E%3Crect x='64' y='32' width='32' height='32' fill='%23ff8800'/%3E%3Crect x='96' y='32' width='32' height='32' fill='%23e67300'/%3E%3Crect x='0' y='64' width='32' height='32' fill='%23ffb300'/%3E%3Crect x='32' y='64' width='32' height='32' fill='%23e65c00'/%3E%3Crect x='64' y='64' width='32' height='32' fill='%23ffa000'/%3E%3Crect x='96' y='64' width='32' height='32' fill='%23cc4400'/%3E%3Crect x='0' y='96' width='32' height='32' fill='%23ff8800'/%3E%3Crect x='32' y='96' width='32' height='32' fill='%23cc5200'/%3E%3Crect x='64' y='96' width='32' height='32' fill='%23ffcc00'/%3E%3Crect x='96' y='96' width='32' height='32' fill='%23e66b00'/%3E%3C/svg%3E");
+        background-repeat: repeat, repeat;
+        background-size: 32px 32px, 128px 128px;
+        background-attachment: fixed, fixed;
+        color: #222;
+        cursor: url('images/cursor.png'), auto;
+    }
+
+    a, button, input, select {
+        cursor: url('images/cursor.png'), pointer !important;
+    }
+
+    a {
+        color: #0055b3;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    a:hover {
+        text-decoration: underline;
+        color: #0088ff;
+    }
+
+    #container {
+        width: 960px;
+        margin: 10px auto;
+        background: #ffffff;
+        border: 2px solid #592300;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* --- TOP HEADER & NAVIGATION --- */
+    #top-bar {
+        height: 54px;
+        background: linear-gradient(to bottom, #ff9e3b 0%, #d86915 50%, #b04702 100%);
+        border-bottom: 2px solid #592300;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        box-shadow: inset 0 1px 0 #ffe0b3;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .site-banner-logo {
+        height: 36px;
+        width: auto;
+        display: block;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .nav-links a {
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 11px;
+        text-shadow: 1px 1px 1px #4a1c00;
+        padding: 4px 8px;
+        border: 1px solid transparent;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid #732800;
+        border-radius: 2px;
+        text-decoration: none;
+    }
+
+    .nav-sep {
+        color: #ffc27d;
+        font-size: 11px;
+    }
+
+    .user-info-header {
+        color: white;
+        font-size: 11px;
+        text-shadow: 1px 1px 1px #4a1c00;
+    }
+
+    .user-info-header a {
+        color: #fff;
+        text-decoration: underline;
+    }
+
+    .robux-text { color: #55ff55; font-weight: bold; }
+    .tix-text { color: #ffeb3b; font-weight: bold; }
+
+    /* --- MAIN LAYOUT --- */
+    #main-content {
+        padding: 12px;
+        flex: 1;
+    }
+
+    .two-column {
+        display: flex;
+        gap: 12px;
+    }
+
+    .ColumnLeft {
+        width: 220px;
+        flex-shrink: 0;
+    }
+
+    .ColumnRight {
+        flex-grow: 1;
+    }
+
+    /* --- 2011 STYLE BOXES --- */
+    .StandardBoxHeader {
+        background: linear-gradient(to bottom, #f38f38 0%, #c95100 100%);
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 12px;
+        padding: 5px 8px;
+        border: 1px solid #592300;
+        text-shadow: 1px 1px 1px #3d1700;
+    }
+
+    .StandardBox {
+        border: 1px solid #a6a6a6;
+        border-top: none;
+        background-color: #fcfcfc;
+        padding: 10px;
+        margin-bottom: 12px;
+    }
+
+    .profile-avatar {
+        width: 140px;
+        height: 140px;
+        border: 1px solid #999;
+        background: #fff;
+        margin: 0 auto 8px auto;
+        display: block;
+        object-fit: cover;
+    }
+
+    .feed-avatar-placeholder {
+        width: 48px;
+        height: 48px;
+        border: 1px solid #bbb;
+        background: #eee;
+        flex-shrink: 0;
+        object-fit: cover;
+    }
+
+    .sidebar-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: 11px;
+    }
+    
+    .sidebar-links li {
+        margin-bottom: 4px;
+        padding-bottom: 4px;
+        border-bottom: 1px dotted #ccc;
+    }
+    
+    .sidebar-links li:last-child {
+        border-bottom: none;
+    }
+
+    .stat-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 3px 0;
+        border-bottom: 1px dotted #e0e0e0;
+        font-size: 11px;
+    }
+    .stat-row:last-child { border-bottom: none; }
+
+    .status-update {
+        display: flex;
+        gap: 6px;
+    }
+    
+    .status-update input {
+        flex: 1;
+        padding: 4px;
+        border: 1px solid #7f9db9;
+        font-size: 11px;
+    }
+
+    .feed-item {
+        padding: 8px 0;
+        border-bottom: 1px dotted #ccc;
+        display: flex;
+        gap: 8px;
+    }
+    .feed-item:last-child { border-bottom: none; }
+
+    .feed-time {
+        font-size: 9px;
+        color: #777;
+        margin-top: 2px;
+    }
+
+    .game-icon {
+        width: 120px;
+        height: 120px;
+        border: 1px solid #aaa;
+        background: #eee;
+        margin: 0 auto 4px auto;
+        display: block;
+        object-fit: cover;
+    }
+
+    .MediumButton {
+        background: linear-gradient(to bottom, #ffffff 0%, #e6e6e6 50%, #dcdcdc 51%, #bcbcbc 100%);
+        border: 1px solid #707070;
+        border-radius: 2px;
+        color: #000;
+        font-weight: bold;
+        font-size: 11px;
+        padding: 3px 10px;
+        box-shadow: inset 0 1px 0 #fff;
+    }
+    .MediumButton:hover {
+        background: linear-gradient(to bottom, #f0f8ff 0%, #d8e8f8 50%, #c0d8f0 51%, #a0c0e0 100%);
+        border-color: #3c7fb1;
+    }
+
+    /* --- FOOTER --- */
+    #footer {
+        background-color: #eeeeee;
+        border-top: 1px solid #cccccc;
+        padding: 12px;
+        text-align: center;
+        font-size: 10px;
+        color: #444;
+    }
+
+    .footer-links {
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .footer-dev-note {
+        background: #fff8f0;
+        border: 1px solid #f0a868;
+        padding: 8px;
+        margin: 8px auto;
+        max-width: 700px;
+        color: #552200;
+        font-size: 11px;
+    }
+</style>
+</head>
+<body>
+
+<div id="container">
+    <div id="top-bar">
+        <div class="header-left">
+            <a href="index.html"><img src="images/banner.png" alt="BLOCCORZ" class="site-banner-logo"></a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Games</a>
+                <span class="nav-sep">|</span>
+                <a href="catalog.html">Catalog</a>
+                <span class="nav-sep">|</span>
+                <a href="profile.html">People</a>
+                <span class="nav-sep">|</span>
+                <a href="inventory.html">Inventory</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Forum</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Help</a>
+            </div>
+        </div>
+
+        <div class="user-info-header">
+            Logged in as <b>Blocczer</b> &nbsp;|&nbsp; 
+            R$ <span class="robux-text">13,370</span> &nbsp;|&nbsp; 
+            Tx <span class="tix-text">42,000</span> &nbsp;|&nbsp; 
+            <a href="#">Logout</a>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="two-column">
+            <div class="ColumnLeft">
+                <div class="StandardBoxHeader">Hello, Blocczer!</div>
+                <div class="StandardBox" style="text-align:center;">
+                    <img src="images/profile.png" alt="Blocczer Avatar" class="profile-avatar">
+                    <a href="#">Change Character</a>
+                    
+                    <div style="text-align: left; margin-top: 12px;">
+                        <ul class="sidebar-links">
+                            <li><a href="#">Inbox (5)</a></li>
+                            <li><a href="profile.html">Profile</a></li>
+                            <li><a href="inventory.html">Inventory</a></li>
+                            <li><a href="catalog.html">Catalog</a></li>
+                            <li><a href="#">Trade</a></li>
+                            <li><a href="#">Money</a></li>
+                            <li><a href="#">Advertising</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="StandardBoxHeader">Best Friends</div>
+                <div class="StandardBox" style="text-align:center; color:#666;">
+                    <p style="margin: 0; font-size: 11px;">You haven't set any best friends yet.</p>
+                </div>
+
+                <div class="StandardBoxHeader">My Statistics</div>
+                <div class="StandardBox">
+                    <div class="stat-row"><span>Place Visits:</span> <b>99,420</b></div>
+                    <div class="stat-row"><span>Forum Posts:</span> <b>1,337</b></div>
+                    <div class="stat-row"><span>Profile Views:</span> <b>12,808</b></div>
+                    <div class="stat-row"><span>Role:</span> <b style="color: #d86915;">Administrator</b></div>
+                </div>
+            </div>
+
+            <div class="ColumnRight">
+                <div class="StandardBoxHeader">Share Status</div>
+                <div class="StandardBox">
+                    <div class="status-update">
+                        <input type="text" value="What are you up to?" onfocus="if(this.value=='What are you up to?')this.value='';" onblur="if(this.value=='')this.value='What are you up to?';">
+                        <button class="MediumButton">Share</button>
+                    </div>
+                </div>
+
+                <div class="StandardBoxHeader">My Feed</div>
+                <div class="StandardBox">
+                    <div class="feed-item">
+                        <img src="images/profile.png" class="feed-avatar-placeholder" alt="Blocczer">
+                        <div class="feed-content">
+                            <b>Blocczer</b> updated his place <a href="#">Blocczer's Test World</a>.<br>
+                            <div class="feed-time">1 minute ago</div>
+                        </div>
+                    </div>
+                    <div class="feed-item">
+                        <div class="feed-avatar-placeholder"></div>
+                        <div class="feed-content">
+                            <b>fartmonster</b> updated his place <a href="#">fartmonsters's Place</a>.<br>
+                            <div class="feed-time">3 seconds ago</div>
+                        </div>
+                    </div>
+                    <div class="feed-item">
+                        <div class="feed-avatar-placeholder"></div>
+                        <div class="feed-content">
+                            <b>TheGrungler500</b> is now playing <a href="#">fartmonsters's Place</a>.<br>
+                            <div class="feed-time">Just now!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="StandardBoxHeader">Recently Played</div>
+                <div class="StandardBox" style="display:flex; gap:15px;">
+                    <div style="width:120px; text-align:center;">
+                        <img src="images/game.png" alt="fartmonsters Place" class="game-icon">
+                        <div style="font-weight:bold;"><a href="#">fartmonsters's Place</a></div>
+                        <div style="font-size:10px; color:#666;">Creator: <a href="#">fartmonster</a></div>
+                    </div>
+                </div>
+
+                <div class="StandardBoxHeader">BLOCCORZ News &amp; Announcements</div>
+                <div class="StandardBox">
+                    <b>Welcome to BLOCCORZ - Meet Blocczer!</b><br>
+                    <span style="color: #666; font-size: 10px;">Posted on August 5, 2011 by Blocczer</span>
+                    <p style="margin: 5px 0 0 0; line-height: 1.4;">
+                        Need a builder? Call Blocczer! The standalone engine is coming along nicely with top-stud materials and full character movement. Check out the Catalog and Inventory tabs for new items!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer">
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a> |
+            <a href="#">Terms of Service</a> |
+            <a href="#">Parental Guide</a> |
+            <a href="#">Help &amp; Contact</a> |
+            <a href="#">System Status</a>
+        </div>
+        <div class="footer-dev-note">
+            <b>Developer Notice:</b> This site/game is independently developed and maintained by a <b>singular solo developer</b>. Please <b>do not monetize</b> off this site or its assets!
+        </div>
+        <div>BLOCCORZ © 2011. All rights reserved.</div>
+    </div>
+</div>
+
+</body>
+</html>

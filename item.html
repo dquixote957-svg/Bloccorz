@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BLOCCORZ - Item Details</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Verdana, Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        background-color: #d86915;
+        background-image: 
+            url('images/stud.png'), 
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Crect x='0' y='0' width='32' height='32' fill='%23ff9900'/%3E%3Crect x='32' y='0' width='32' height='32' fill='%23ffc200'/%3E%3Crect x='64' y='0' width='32' height='32' fill='%23e65c00'/%3E%3Crect x='96' y='0' width='32' height='32' fill='%23ffa000'/%3E%3Crect x='0' y='32' width='32' height='32' fill='%23d85000'/%3E%3Crect x='32' y='32' width='32' height='32' fill='%23ffaa00'/%3E%3Crect x='64' y='32' width='32' height='32' fill='%23ff8800'/%3E%3Crect x='96' y='32' width='32' height='32' fill='%23e67300'/%3E%3Crect x='0' y='64' width='32' height='32' fill='%23ffb300'/%3E%3Crect x='32' y='64' width='32' height='32' fill='%23e65c00'/%3E%3Crect x='64' y='64' width='32' height='32' fill='%23ffa000'/%3E%3Crect x='96' y='64' width='32' height='32' fill='%23cc4400'/%3E%3Crect x='0' y='96' width='32' height='32' fill='%23ff8800'/%3E%3Crect x='32' y='96' width='32' height='32' fill='%23cc5200'/%3E%3Crect x='64' y='96' width='32' height='32' fill='%23ffcc00'/%3E%3Crect x='96' y='96' width='32' height='32' fill='%23e66b00'/%3E%3C/svg%3E");
+        background-repeat: repeat, repeat;
+        background-size: 32px 32px, 128px 128px;
+        background-attachment: fixed, fixed;
+        color: #222;
+        cursor: url('images/cursor.png'), auto;
+    }
+
+    a, button, input, select {
+        cursor: url('images/cursor.png'), pointer !important;
+    }
+
+    /* ORANGE LINKS */
+    a { color: #d86915; text-decoration: none; font-weight: bold; }
+    a:hover { text-decoration: underline; color: #ff8800; }
+
+    #container {
+        width: 960px;
+        margin: 10px auto;
+        background: #ffffff;
+        border: 2px solid #592300;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #top-bar {
+        height: 54px;
+        background: linear-gradient(to bottom, #ff9e3b 0%, #d86915 50%, #b04702 100%);
+        border-bottom: 2px solid #592300;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        box-shadow: inset 0 1px 0 #ffe0b3;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 15px; }
+    .site-banner-logo { height: 36px; width: auto; display: block; }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 11px;
+        text-shadow: 1px 1px 1px #4a1c00;
+        padding: 4px 8px;
+        border: 1px solid transparent;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid #732800;
+        border-radius: 2px;
+        text-decoration: none;
+    }
+
+    .nav-sep { color: #ffc27d; font-size: 11px; }
+    .user-info-header { color: white; font-size: 11px; text-shadow: 1px 1px 1px #4a1c00; }
+    .user-info-header a { color: #fff; text-decoration: underline; }
+
+    .robux-text { color: #00aa00; font-weight: bold; }
+    .tix-text { color: #b8860b; font-weight: bold; }
+
+    #main-content { padding: 12px; flex: 1; }
+
+    .StandardBoxHeader {
+        background: linear-gradient(to bottom, #f38f38 0%, #c95100 100%);
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 12px;
+        padding: 5px 8px;
+        border: 1px solid #592300;
+        text-shadow: 1px 1px 1px #3d1700;
+    }
+
+    .StandardBox {
+        border: 1px solid #a6a6a6;
+        border-top: none;
+        background-color: #ffffff;
+        padding: 15px;
+        margin-bottom: 12px;
+    }
+
+    .item-detail-layout {
+        display: flex;
+        gap: 20px;
+    }
+
+    /* LEFT SIDE: ITEM IMAGE CONTAINER */
+    .item-preview-box {
+        position: relative;
+        width: 200px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* IMAGE WRAPPER FOR ABSOLUTE LIMITED OVERLAY POSITIONING */
+    .img-wrapper {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        border: 1px solid #cccccc;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+    .img-wrapper img.main-img {
+        width: 512px;
+        height: 512px;
+        max-width: 196px;
+        max-height: 196px;
+        object-fit: contain;
+    }
+
+    /* MAIN PAGE LIMITED BADGE OVERLAY */
+    .limited-overlay-large {
+        position: absolute;
+        bottom: -2px;
+        left: 1px;
+        max-width: 120px;
+        height: auto;
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    /* RIGHT SIDE: DETAILS & PURCHASE PANEL */
+    .item-info-box {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .item-title-large {
+        font-size: 16px;
+        font-weight: bold;
+        color: #000000;
+        margin-bottom: 2px;
+    }
+
+    .item-creator {
+        font-size: 11px;
+        color: #666666;
+        margin-bottom: 12px;
+    }
+
+    .buy-panel {
+        background: #f2f2f2;
+        border: 1px solid #e0e0e0;
+        padding: 8px 12px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100px;
+    }
+
+    .item-price-large {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .MediumButton {
+        background: linear-gradient(to bottom, #ffffff 0%, #e6e6e6 50%, #dcdcdc 51%, #bcbcbc 100%);
+        border: 1px solid #707070;
+        border-radius: 2px;
+        color: #000;
+        font-weight: bold;
+        font-size: 11px;
+        padding: 4px 14px;
+        box-shadow: inset 0 1px 0 #fff;
+        margin-bottom: 15px;
+    }
+
+    .MediumButton:hover {
+        background: linear-gradient(to bottom, #f0f8ff 0%, #d8e8f8 50%, #c0d8f0 51%, #a0c0e0 100%);
+        border-color: #3c7fb1;
+    }
+
+    .description-box {
+        border-top: 1px dotted #cccccc;
+        padding-top: 10px;
+        line-height: 1.5;
+        font-size: 11px;
+    }
+
+    .blocczer-quote {
+        margin-top: 14px;
+        color: #222222;
+        background: #fff8f0;
+        padding: 10px 12px;
+        border: 1px solid #f0a868;
+        border-left: 4px solid #d86915;
+    }
+
+    .blocczer-quote-title {
+        color: #000000;
+        font-weight: bold;
+        font-style: italic;
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+
+    /* RECOMMENDED ITEMS GRID */
+    .recommendations-panel {
+        margin-top: 20px;
+        border-top: 1px solid #e0e0e0;
+        padding-top: 10px;
+    }
+
+    .recommendations-title {
+        font-weight: bold;
+        font-size: 11px;
+        margin-bottom: 8px;
+        color: #333;
+    }
+
+    .rec-grid {
+        display: flex;
+        gap: 12px;
+    }
+
+    .rec-item {
+        border: 1px solid #cccccc;
+        background: #ffffff;
+        padding: 6px;
+        text-align: center;
+        width: 100px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .rec-img-wrapper {
+        position: relative;
+        width: 90px;
+        height: 90px;
+        margin: 0 auto;
+        border: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .rec-img-wrapper img.rec-main-img {
+        width: 512px;
+        height: 512px;
+        max-width: 90px;
+        max-height: 90px;
+        object-fit: contain;
+    }
+
+    /* RECOMMENDATION CARD LIMITED OVERLAY */
+    .rec-limited-overlay {
+        position: absolute;
+        bottom: 1px;
+        left: 1px;
+        max-width: 65px;
+        height: auto;
+        pointer-events: none;
+        z-index: 5;
+    }
+
+    .rec-item-title {
+        font-size: 10px;
+        font-weight: bold;
+        margin-top: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+        width: 100%;
+    }
+
+    #footer {
+        background-color: #eeeeee;
+        border-top: 1px solid #cccccc;
+        padding: 12px;
+        text-align: center;
+        font-size: 10px;
+        color: #444;
+    }
+
+    .footer-links { margin-bottom: 8px; display: flex; justify-content: center; gap: 10px; }
+    .footer-dev-note {
+        background: #fff8f0;
+        border: 1px solid #f0a868;
+        padding: 8px;
+        margin: 8px auto;
+        max-width: 700px;
+        color: #552200;
+        font-size: 11px;
+    }
+</style>
+</head>
+<body>
+
+<div id="container">
+    <div id="top-bar">
+        <div class="header-left">
+            <a href="index.html"><img src="images/banner.png" alt="BLOCCORZ" class="site-banner-logo"></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Games</a>
+                <span class="nav-sep">|</span>
+                <a href="catalog.html" class="active">Catalog</a>
+                <span class="nav-sep">|</span>
+                <a href="profile.html">People</a>
+                <span class="nav-sep">|</span>
+                <a href="inventory.html">Inventory</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Forum</a>
+                <span class="nav-sep">|</span>
+                <a href="#">Help</a>
+            </div>
+        </div>
+
+        <div class="user-info-header">
+            Logged in as <b>Blocczer</b> &nbsp;|&nbsp; 
+            R$ <span class="robux-text" style="color:#55ff55;">13,370</span> &nbsp;|&nbsp; 
+            Tx <span class="tix-text" style="color:#ffeb3b;">42,000</span> &nbsp;|&nbsp; 
+            <a href="#">Logout</a>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div style="margin-bottom: 8px;"><a href="catalog.html">&laquo; Back to Catalog</a></div>
+
+        <div class="StandardBoxHeader" id="item-header-title">Item Details</div>
+
+        <div class="StandardBox">
+            <div class="item-detail-layout">
+                <!-- LEFT COLUMN -->
+                <div class="item-preview-box">
+                    <div class="img-wrapper">
+                        <img id="item-img" src="" alt="Item Image" class="main-img">
+                        <img id="limited-badge" src="images/limited.png" alt="Limited" class="limited-overlay-large" style="display:none;">
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="item-info-box">
+                    <div id="item-name" class="item-title-large"></div>
+                    <div class="item-creator">Creator: <a href="profile.html">Blocczer</a></div>
+
+                    <div class="buy-panel">
+                        <span id="item-price" class="item-price-large"></span>
+                    </div>
+
+                    <div>
+                        <button class="MediumButton">Buy Now</button>
+                    </div>
+
+                    <div class="description-box">
+                        <b>Description:</b><br>
+                        <span id="item-desc"></span>
+                        
+                        <div id="blocczer-review-container" class="blocczer-quote">
+                            <div class="blocczer-quote-title">Blocczer's Tester Note:</div>
+                            <span id="blocczer-review-text"></span>
+                        </div>
+                    </div>
+
+                    <!-- RECOMMENDATIONS PANEL -->
+                    <div class="recommendations-panel">
+                        <div class="recommendations-title">Recommended Items by Creator:</div>
+                        <div id="rec-grid-container" class="rec-grid">
+                            <!-- Populated via JavaScript -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer">
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a> |
+            <a href="#">Terms of Service</a> |
+            <a href="#">Parental Guide</a> |
+            <a href="#">Help &amp; Contact</a> |
+            <a href="#">System Status</a>
+        </div>
+        <div class="footer-dev-note">
+            <b>Developer Notice:</b> This site/game is independently developed and maintained by a <b>singular solo developer</b>. Please <b>do not monetize</b> off this site or its assets!
+        </div>
+        <div>BLOCCORZ © 2011. All rights reserved.</div>
+    </div>
+</div>
+
+<script>
+    // ITEM DATABASE WITH UNIVERSAL LIMITED TAGGING
+    const items = {
+        "phrost": {
+            id: "phrost",
+            name: "PhrostLaourm",
+            img: "images/PhrostLaourm.png",
+            price: "<span class='robux-text'>R$ 10,000</span>",
+            limited: true,
+            desc: "Woven from frozen blizzard winds, And horned with the yetis bones, It COULD Freeze a person dead in their tracks!",
+            review: "\"I tried equipping this and my screen instantly turned into a giant ice cube. Cant channel ice magic. 0/10. Wouldnt BUY.\"",
+            recs: ["hood", "samuri", "scarf"]
+        },
+        "hood": {
+            id: "hood",
+            name: "Dark Hood Of Death And Deciet",
+            img: "images/hood.png",
+            price: "<span class='robux-text'>R$ 50</span>",
+            limited: false,
+            desc: "Forged in the basement of forum dwellers, Straight black, Entailed red, All moderators are in love with this hat.",
+            review: "\"Not a big fan of lies, But its crazy cool. Wear this to make all the ladies red, and all the boys pale.\"",
+            recs: ["phrost", "samuri", "stripes"]
+        },
+        "scarf": {
+            id: "scarf",
+            name: "Blocczer Scarf",
+            img: "images/scarfofbuilding.png",
+            price: "<span class='tix-text'>Tx 100</span>",
+            limited: false,
+            desc: "The ultimate flex for any aspiring architect! Woven in tightly knitted threads from your nan, It'd protect you from any winds and chills!",
+            review: "\"Walk in style! Best 'Threads' in the entire catalog... See what i did there? Get it? Threads... like.. Forum Threads? Yarn? Nevermind, just buy it, Its getting CHILLY in here!\"",
+            recs: ["trowel", "smile", "phrost"]
+        },
+        "stripes": {
+            id: "stripes",
+            name: "Stripes 4 The Humans",
+            img: "images/kid.png",
+            price: "<span class='tix-text'>Tx 25</span>",
+            limited: false,
+            desc: "Are you a human? Big fan of knives, Big fan of stripes? This is the shirt for you! Proceed, BUY IT!",
+            review: "\"STRANGE people wear this one. Always keeping their head to the ground looking for loose change, Also knives.\"",
+            recs: ["smile", "hood", "scarf"]
+        },
+        "smile": {
+            id: "smile",
+            name: ":->",
+            img: "images/Smile.png",
+            price: "<span class='robux-text'>Free</span>",
+            limited: false,
+            desc: "The timeless expression of pure, unadulterated joy. 100% free because happiness shouldn't cost MONEY!",
+            review: "\"Personally, Its pretty good. Can't beat the price tag of absolute zero dollars! And also, I wear this all the time!\"",
+            recs: ["scarf", "trowel", "stripes"]
+        },
+        "samuri": {
+            id: "samuri",
+            name: "Samuri",
+            img: "images/Samuri.png",
+            price: "<span class='tix-text'>Tx 10</span>",
+            limited: false,
+            desc: "III Want to be ninja! Crazy cool. For all you ninjas out there.",
+            review: "\"This photo was so good they asked to put me on album covers! 10/10 samurai vibes.\"",
+            recs: ["phrost", "hood", "trowel"]
+        },
+        "trowel": {
+            id: "trowel",
+            name: "Classic Trowel",
+            img: "images/trowel.png",
+            price: "<span class='robux-text'>R$ 50</span>",
+            limited: false,
+            desc: "One two three four i declare a wall war! Five six seven eight... This is too much weight.",
+            review: "\"Great tool for building brick walls quickly! Pair it with the hardhat for ULTIMATE BUILDING POWER!\"",
+            recs: ["scarf", "smile", "samuri"]
+        }
+    };
+
+    // Load URL params
+    const urlParams = new URLSearchParams(window.location.search);
+    const itemId = urlParams.get('id') || 'phrost';
+    const item = items[itemId] || items['phrost'];
+
+    // Render Main Page Data
+    document.getElementById('item-header-title').innerText = item.name;
+    document.getElementById('item-name').innerText = item.name;
+    document.getElementById('item-img').src = item.img;
+    document.getElementById('item-price').innerHTML = item.price;
+    document.getElementById('item-desc').innerText = item.desc;
+    document.getElementById('blocczer-review-text').innerHTML = item.review;
+
+    // Show Limited Badge on Main Image if item is Limited
+    if (item.limited) {
+        document.getElementById('limited-badge').style.display = 'block';
+    }
+
+    // Render Recommendations Grid with Automatic Limited Check
+    const recContainer = document.getElementById('rec-grid-container');
+    recContainer.innerHTML = '';
+    
+    item.recs.forEach(recId => {
+        const recItem = items[recId];
+        if (recItem) {
+            const recEl = document.createElement('div');
+            recEl.className = 'rec-item';
+            
+            // Build Limited Overlay Tag HTML if item is limited
+            const limitedHtml = recItem.limited 
+                ? `<img src="images/limited.png" alt="Limited" class="rec-limited-overlay">` 
+                : '';
+
+            recEl.innerHTML = `
+                <a href="item.html?id=${recItem.id}">
+                    <div class="rec-img-wrapper">
+                        <img src="${recItem.img}" alt="${recItem.name}" class="rec-main-img">
+                        ${limitedHtml}
+                    </div>
+                    <span class="rec-item-title" title="${recItem.name}">${recItem.name}</span>
+                </a>
+            `;
+            recContainer.appendChild(recEl);
+        }
+    });
+</script>
+
+</body>
+</html>
